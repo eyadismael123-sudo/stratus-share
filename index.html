@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head>
+<script>
+  const params = new URLSearchParams(window.location.search);
+  const text = params.get('text') || '';
+  const encoded = encodeURIComponent(text);
+  
+  // Try LinkedIn app first
+  window.location.href = 'linkedin://shareArticle?mini=true&text=' + encoded;
+  
+  // Fall back to web after 1.5s
+  setTimeout(() => {
+    window.location.href = 'https://www.linkedin.com/shareArticle?mini=true&text=' + encoded;
+  }, 1500);
+</script>
+</head>
+<body></body>
+</html>
